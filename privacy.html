@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — VELOCITY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #04060a;
+    --surface: #0d1017;
+    --surface2: #131820;
+    --cyan: #00D4FF;
+    --text: #F0F4F8;
+    --muted: #5a6478;
+    --border: #1e2535;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(4,6,10,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-back {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-back:hover { color: var(--cyan); }
+
+  .page-header {
+    padding: 160px 48px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+    mask-image: radial-gradient(ellipse at left, black 20%, transparent 70%);
+  }
+  .page-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    position: relative;
+    z-index: 1;
+  }
+  .page-meta {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 48px 120px;
+  }
+
+  .section-block {
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-block:last-child {
+    border-bottom: none;
+  }
+
+  .block-num {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  ul {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+  ul li {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+  }
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+
+  a {
+    color: var(--cyan);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,212,255,0.3);
+    transition: border-color 0.2s;
+  }
+  a:hover { border-color: var(--cyan); }
+
+  .highlight {
+    background: var(--surface);
+    border-left: 2px solid var(--cyan);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+  }
+  .highlight strong { color: var(--text); }
+
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-top: 32px;
+  }
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .contact-email {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .page-header { padding: 120px 24px 48px; }
+    .content { padding: 48px 24px 80px; }
+    footer { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">VEL<span>O</span>CITY</a>
+  <a href="/" class="nav-back">← Back to Home</a>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">Legal</div>
+  <h1 class="page-title">PRIVACY<br>POLICY</h1>
+  <div class="page-meta">Last updated: June 2026 · Velocity Navi</div>
+</div>
+
+<div class="content">
+
+  <div class="section-block">
+    <div class="block-num">// Overview</div>
+    <h2>What This Is</h2>
+    <p>Velocity is operated by Velocity Navi. This policy covers how we collect, use, and protect your information when you use the app.</p>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 01</div>
+    <h2>Information We Collect</h2>
+    <p><strong style="color:var(--text)">What you give us:</strong></p>
+    <ul>
+      <li>Username, email address, driver class, and profile photo when you register</li>
+      <li>Vehicle details, modifications, and photos you add to your garage</li>
+      <li>Rally routes, stops, and descriptions you create</li>
+      <li>Messages sent through Squad Radio channels</li>
+    </ul>
+    <p style="margin-top:20px"><strong style="color:var(--text)">What we collect automatically:</strong></p>
+    <ul>
+      <li>GPS coordinates during active navigation and when location sharing is enabled in a rally</li>
+      <li>App usage data and session duration</li>
+      <li>Device type, OS version, and app version</li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 02</div>
+    <h2>How We Use It</h2>
+    <ul>
+      <li>To power navigation, rally coordination, live tracking, and community features</li>
+      <li>To improve the app and fix issues</li>
+      <li>To send rally notifications and launch updates you've opted into</li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 03</div>
+    <h2>Location Data</h2>
+    <p>Location is used for navigation, showing your position to rally members during events, and calculating trip stats.</p>
+    <div class="highlight">
+      <strong>We do not</strong> sell your location data, track you when the app is closed, or share precise location with advertisers.
+    </div>
+    <p>You can disable location at any time in your device Settings.</p>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 04</div>
+    <h2>Data Sharing</h2>
+    <p>We don't sell your data. We share with:</p>
+    <ul>
+      <li><strong style="color:var(--text)">Supabase</strong> — database and authentication</li>
+      <li><strong style="color:var(--text)">Google</strong> — Maps, Places API, and routing</li>
+      <li><strong style="color:var(--text)">Spotify</strong> — playlist search and music features</li>
+      <li><strong style="color:var(--text)">Law enforcement</strong> — only if required by law</li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 05</div>
+    <h2>Data Retention</h2>
+    <ul>
+      <li>Account data is kept until you delete your account</li>
+      <li>Location session data is not permanently stored</li>
+      <li>Chat messages are retained to maintain conversation history</li>
+    </ul>
+    <p style="margin-top:16px">To delete your account and all data, contact us at <a href="mailto:legal@velocityrally.app">legal@velocityrally.app</a></p>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 06</div>
+    <h2>Security</h2>
+    <ul>
+      <li>Encrypted data transmission (HTTPS/TLS)</li>
+      <li>Row-level security on all database tables</li>
+      <li>Authenticated API access only</li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 07</div>
+    <h2>Age Requirement</h2>
+    <p>Velocity is not for users under 18. We don't knowingly collect data from minors. If you think a minor has an account, contact us immediately.</p>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 08</div>
+    <h2>Third-Party Services</h2>
+    <ul>
+      <li><a href="https://policies.google.com/privacy" target="_blank">Google Maps Platform</a></li>
+      <li><a href="https://supabase.com/privacy" target="_blank">Supabase</a></li>
+      <li><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank">Spotify</a></li>
+      <li><a href="https://expo.dev/privacy" target="_blank">Expo</a></li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 09</div>
+    <h2>Your Rights</h2>
+    <ul>
+      <li>Access the data we hold on you</li>
+      <li>Correct inaccurate data</li>
+      <li>Request deletion</li>
+      <li>Opt out of non-essential communications</li>
+    </ul>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// 10</div>
+    <h2>Changes</h2>
+    <p>We may update this policy. Significant changes will be communicated in the app. Continued use means you accept the updated policy.</p>
+  </div>
+
+  <div class="section-block">
+    <div class="block-num">// Contact</div>
+    <h2>Get in Touch</h2>
+    <div class="contact-block">
+      <div class="contact-label">Email</div>
+      <div class="contact-email"><a href="mailto:legal@velocityrally.app">legal@velocityrally.app</a></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">VEL<span>O</span>CITY</div>
+  <div class="footer-copy">© 2026 VELOCITY NAVI. ALL RIGHTS RESERVED.</div>
+</footer>
+
+</body>
+</html>

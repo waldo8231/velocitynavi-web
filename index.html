@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCITY — Built for Drivers. Driven by Community.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #04060a;
+    --surface: #0d1017;
+    --surface2: #131820;
+    --cyan: #00D4FF;
+    --emerald: #00FF87;
+    --amber: #FFB800;
+    --red: #FF3B30;
+    --text: #F0F4F8;
+    --muted: #5a6478;
+    --border: #1e2535;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(4,6,10,0.95);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan);
+    color: #000;
+    padding: 10px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-cta:hover { background: var(--emerald); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+
+  /* Grid lines */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Glow */
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 15vw, 180px);
+    line-height: 0.9;
+    text-align: center;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero-title .line2 {
+    -webkit-text-stroke: 1px var(--muted);
+    color: transparent;
+    display: block;
+  }
+  .hero-title .line3 {
+    color: var(--cyan);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-align: center;
+    max-width: 480px;
+    line-height: 1.8;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-cta-group {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #000;
+    padding: 16px 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--emerald); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,212,255,0.3); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+  .hero-stats {
+    margin-top: 80px;
+    display: flex;
+    gap: 64px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label { font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-top: 4px; }
+
+  /* TICKER */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 64px;
+    animation: ticker 20s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ticker-item span { color: var(--cyan); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* FEATURES */
+  .section { padding: 120px 48px; position: relative; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    margin-bottom: 64px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .feature-card {
+    background: var(--bg);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent, var(--cyan));
+    transition: height 0.4s ease;
+  }
+  .feature-card:hover::before { height: 100%; }
+  .feature-card:hover { background: var(--surface); }
+
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .feature-card:hover .feature-num { color: var(--surface2); }
+
+  .feature-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .feature-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .feature-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--surface); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--amber), var(--red));
+    opacity: 0.4;
+  }
+  .step { padding: 0 32px 0 0; }
+  .step-num {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--cyan);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .step:hover .step-num {
+    background: var(--cyan);
+    color: #000;
+    border-color: var(--cyan);
+  }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .step-desc { font-size: 12px; line-height: 1.8; color: var(--muted); }
+
+  /* COMMUNITY */
+  .community-section { overflow: hidden; }
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .community-card {
+    background: var(--surface);
+    padding: 48px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .community-card.large {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 500px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  }
+  .community-card.large > * { position: relative; z-index: 1; }
+  .community-card.large::before {
+    content: 'COMMUNITY';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    color: var(--border);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+    opacity: 0.5;
+  }
+  .community-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .community-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .community-desc { font-size: 12px; line-height: 1.8; color: var(--muted); }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .badge {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .badge.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,212,255,0.08); }
+
+  /* WAITLIST */
+  .waitlist-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .waitlist-section::before {
+    content: 'JOIN';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: var(--border);
+    opacity: 0.3;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .waitlist-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .waitlist-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+  .waitlist-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .waitlist-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-right: none;
+    color: var(--text);
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .waitlist-input:focus { border-color: var(--cyan); }
+  .waitlist-input::placeholder { color: var(--muted); }
+  .waitlist-btn {
+    background: var(--cyan);
+    color: #000;
+    border: none;
+    padding: 16px 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .waitlist-btn:hover { background: var(--emerald); }
+
+  .waitlist-note {
+    margin-top: 16px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Success state */
+  .waitlist-success {
+    display: none;
+    color: var(--emerald);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .section { padding: 80px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .steps::before { display: none; }
+    .community-grid { grid-template-columns: 1fr; }
+    .community-card.large { min-height: 300px; }
+    .hero-stats { gap: 32px; }
+    .waitlist-form { flex-direction: column; }
+    .waitlist-input { border-right: 1px solid var(--border); border-bottom: none; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">VEL<span>O</span>CITY</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#waitlist">Join Waitlist</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">GET ACCESS</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">● Android · Early Access</div>
+  <h1 class="hero-title">
+    BUILT FOR
+    <span class="line2">DRIVERS</span>
+    <span class="line3">.</span>
+  </h1>
+  <p class="hero-sub">Organize rallies. Navigate routes. Track your crew. All in one app.</p>
+  <div class="hero-cta-group">
+    <a href="#waitlist" class="btn-primary">JOIN WAITLIST</a>
+    <a href="#features" class="btn-ghost">See what's inside →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">S1</div>
+      <div class="stat-label">Top Class</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Routes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Limits</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span>◈</span> Rally Navigation</div>
+    <div class="ticker-item"><span>◈</span> Live Driver Tracking</div>
+    <div class="ticker-item"><span>◈</span> Squad Radio</div>
+    <div class="ticker-item"><span>◈</span> Car Meets</div>
+    <div class="ticker-item"><span>◈</span> Garage System</div>
+    <div class="ticker-item"><span>◈</span> Driver Classes</div>
+    <div class="ticker-item"><span>◈</span> Spotify Playlists</div>
+    <div class="ticker-item"><span>◈</span> Route Recording</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span>◈</span> Rally Navigation</div>
+    <div class="ticker-item"><span>◈</span> Live Driver Tracking</div>
+    <div class="ticker-item"><span>◈</span> Squad Radio</div>
+    <div class="ticker-item"><span>◈</span> Car Meets</div>
+    <div class="ticker-item"><span>◈</span> Garage System</div>
+    <div class="ticker-item"><span>◈</span> Driver Classes</div>
+    <div class="ticker-item"><span>◈</span> Spotify Playlists</div>
+    <div class="ticker-item"><span>◈</span> Route Recording</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">// 01 — Features</div>
+  <h2 class="section-title reveal">EVERYTHING<br>YOU NEED.</h2>
+  <div class="features-grid">
+    <div class="feature-card reveal" style="--accent: var(--cyan)">
+      <div class="feature-num">01</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6l8-3 8 3 8-3v20l-8 3-8-3-8 3V6z"/>
+      <path d="M12 3v20M20 6v20"/>
+    </svg></div>
+      <div class="feature-name">RALLY NAVIGATION</div>
+      <div class="feature-desc">Scenic, Twisty, or Open Road. Navigate to the hub, then follow the route stop by stop.</div>
+    </div>
+    <div class="feature-card reveal" style="--accent: var(--emerald)">
+      <div class="feature-num">02</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="16" cy="16" r="3"/>
+      <path d="M10 16a6 6 0 0 1 6-6M22 16a6 6 0 0 1-6 6"/>
+      <path d="M6 16a10 10 0 0 1 10-10M26 16a10 10 0 0 1-10 10"/>
+      <line x1="16" y1="19" x2="16" y2="28"/>
+      <line x1="12" y1="28" x2="20" y2="28"/>
+    </svg></div>
+      <div class="feature-name">LIVE TRACKING</div>
+      <div class="feature-desc">Every driver's position, speed, and heading. Live. On the map.</div>
+    </div>
+    <div class="feature-card reveal" style="--accent: var(--amber)">
+      <div class="feature-num">03</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="14" width="24" height="14" rx="2"/>
+      <path d="M8 14l6-8h4l6 8"/>
+      <circle cx="22" cy="21" r="3"/>
+      <line x1="8" y1="19" x2="8" y2="19" stroke-width="3"/>
+      <line x1="8" y1="23" x2="8" y2="23" stroke-width="3"/>
+      <line x1="12" y1="21" x2="12" y2="21" stroke-width="3"/>
+    </svg></div>
+      <div class="feature-name">SQUAD RADIO</div>
+      <div class="feature-desc">Private frequency channels. Share a code, stay connected on the route.</div>
+    </div>
+    <div class="feature-card reveal" style="--accent: var(--red)">
+      <div class="feature-num">04</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 20h28M6 20l3-8h14l3 8"/>
+      <path d="M9 12l2-5h10l2 5"/>
+      <circle cx="9" cy="22" r="3"/>
+      <circle cx="23" cy="22" r="3"/>
+      <path d="M12 20v-3h8v3"/>
+      <line x1="16" y1="12" x2="16" y2="20"/>
+    </svg></div>
+      <div class="feature-name">GARAGE SYSTEM</div>
+      <div class="feature-desc">Log your build. Mods, photos, specs, class rating. Your garage, your record.</div>
+    </div>
+    <div class="feature-card reveal" style="--accent: var(--cyan)">
+      <div class="feature-num">05</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 26V10l16-4v16"/>
+      <circle cx="9" cy="26" r="3"/>
+      <circle cx="25" cy="22" r="3"/>
+    </svg></div>
+      <div class="feature-name">RALLY PLAYLISTS</div>
+      <div class="feature-desc">Add a shared Spotify playlist to any event. Everyone contributes.</div>
+    </div>
+    <div class="feature-card reveal" style="--accent: var(--emerald)">
+      <div class="feature-num">06</div>
+      <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 4h12v12a6 6 0 0 1-12 0V4z"/>
+      <path d="M10 8H6a4 4 0 0 0 4 4M22 8h4a4 4 0 0 1-4 4"/>
+      <line x1="16" y1="22" x2="16" y2="28"/>
+      <line x1="10" y1="28" x2="22" y2="28"/>
+    </svg></div>
+      <div class="feature-name">STANDINGS</div>
+      <div class="feature-desc">Global leaderboard. XP, distance, class. Put in the miles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-label">// 02 — How It Works</div>
+  <h2 class="section-title reveal">FOUR STEPS<br>TO THE ROAD.</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">CREATE YOUR PROFILE</div>
+      <div class="step-desc">Set your handle. Pick your class. Build your garage.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">JOIN OR CREATE AN EVENT</div>
+      <div class="step-desc">Find an event or create one. Set waypoints, add stops, lock it with a code.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">NAVIGATE THE ROUTE</div>
+      <div class="step-desc">Navigate to the start. Follow the route. Watch your crew move in real time.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">EARN YOUR RANK</div>
+      <div class="step-desc">Every mile builds XP. Climb the standings. Move up in class.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section community-section" id="community">
+  <div class="section-label">// 03 — Community</div>
+  <h2 class="section-title reveal">DRIVEN BY<br>THE PEOPLE.</h2>
+  <div class="community-grid">
+    <div class="community-card large reveal">
+      <div class="community-tag">Driver Classes</div>
+      <div class="community-title">FOUR CLASSES.<br>ONE ROAD.</div>
+      <div class="community-desc">Your class is your build. It determines what events you run and where you sit on the board.</div>
+      <div class="badge-row">
+        <div class="badge active">S1 · 1000+ HP</div>
+        <div class="badge active">S2 · 750+</div>
+        <div class="badge">Class A · 500+</div>
+        <div class="badge">Class B · Open</div>
+      </div>
+    </div>
+    <div class="community-card reveal">
+      <div class="community-tag">Events</div>
+      <div class="community-title">RALLIES &amp; CAR MEETS</div>
+      <div class="community-desc">Rally routes with waypoints, or car meets at a location. Both are created and run by the community.</div>
+    </div>
+    <div class="community-card reveal">
+      <div class="community-tag">Privacy</div>
+      <div class="community-title">YOUR CREW,<br>YOUR TERMS</div>
+      <div class="community-desc">Lock events with a code. Private radio channels. You decide who's in.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="section waitlist-section" id="waitlist">
+  <div class="section-label" style="position:relative;z-index:1">// 04 — Early Access</div>
+  <h2 class="waitlist-title">GET IN<br><span style="color:var(--cyan)">EARLY.</span></h2>
+  <p class="waitlist-sub">Launching soon on Android. Get on the list.</p>
+  <form class="waitlist-form" onsubmit="handleWaitlist(event)">
+    <input type="email" class="waitlist-input" placeholder="your@email.com" required>
+    <button type="submit" class="waitlist-btn">JOIN</button>
+  </form>
+  <div class="waitlist-success" id="waitlist-success">✓ You're on the list. Stay ready.</div>
+  <p class="waitlist-note">Launch announcement only. No spam.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VEL<span>O</span>CITY</div>
+  <ul class="footer-links">
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="mailto:legal@velocityrally.app">Contact</a></li>
+    <li><a href="#waitlist">Waitlist</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 VELOCITY NAVI. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Waitlist form
+  function handleWaitlist(e) {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    const email = input.value;
+    // In production, send to your backend/Supabase
+    console.log('Waitlist signup:', email);
+    e.target.style.display = 'none';
+    document.getElementById('waitlist-success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
